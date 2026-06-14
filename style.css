@@ -4,6 +4,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     line-height: 1.6;
@@ -63,6 +67,44 @@ nav {
 
 .nav-button:hover {
     background-color: #333;
+}
+
+/* Navbar Search */
+.nav-search-wrapper {
+    margin-right: 2rem;
+}
+
+#nav-search-form {
+    display: flex;
+    align-items: center;
+    position: relative;
+    border: 1px solid #eee;
+    background: #fff;
+}
+
+#nav-search-input {
+    border: none;
+    padding: 0.5rem 2.5rem 0.5rem 1rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    outline: none;
+    width: 200px;
+    transition: width 0.3s ease;
+}
+
+#nav-search-input:focus {
+    width: 250px;
+}
+
+#nav-search-form button {
+    position: absolute;
+    right: 0.5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    display: flex;
+    align-items: center;
 }
 
 .menu-toggle {
@@ -176,6 +218,11 @@ nav {
     100% { transform: scaleY(0); transform-origin: bottom; }
 }
 
+/* Offset for sticky navbar */
+#shop, #featured, #contacts {
+    scroll-margin-top: 80px;
+}
+
 /* Collections Section */
 .collections {
     padding: 4rem 10%;
@@ -193,7 +240,7 @@ nav {
 
 .collections-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 3rem;
 }
 
@@ -350,7 +397,7 @@ nav {
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
     text-align: center;
 }
@@ -415,7 +462,7 @@ nav {
 
 .contact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 400px));
+    grid-template-columns: repeat(3, 1fr);
     justify-content: center;
     gap: 2rem;
 }
@@ -442,6 +489,7 @@ nav {
 
 .contact-card-icon.whatsapp { color: #25D366; }
 .contact-card-icon.facebook { color: #1877F2; }
+.contact-card-icon.instagram { color: #E4405F; }
 
 .contact-card h3 {
     font-size: 1.2rem;
@@ -471,6 +519,7 @@ nav {
 
 .whatsapp-btn { background-color: #25D366; }
 .fb-btn { background-color: #1877F2; }
+.insta-btn { background-color: #E4405F; }
 
 .contact-btn:hover {
     transform: translateY(-5px);
@@ -488,7 +537,7 @@ nav {
 
 .footer-container {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1fr;
     gap: 4rem;
 }
 
@@ -503,6 +552,23 @@ nav {
     color: #888;
     font-size: 0.9rem;
     max-width: 300px;
+}
+
+.brand-socials {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.brand-socials a {
+    color: #888;
+    display: flex;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.brand-socials a:hover {
+    color: #fff;
+    transform: translateY(-3px);
 }
 
 .footer-column h4 {
@@ -545,13 +611,218 @@ nav {
     text-transform: uppercase;
 }
 
+/* --- Product Details Page --- */
+.product-details-section {
+    padding: 6rem 10%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    min-height: 80vh;
+}
+
+.details-image-container {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.details-image-container img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.details-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.details-content h1 {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.details-price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2rem;
+}
+
+.details-description {
+    color: #666;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+}
+
+.details-content .cta-button {
+    padding: 0.75rem 2rem;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    align-self: flex-start;
+}
+
+.details-options {
+    margin-bottom: 2.5rem;
+}
+
+.option-group {
+    margin-bottom: 1.5rem;
+}
+
+.option-group h4 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+    color: #888;
+}
+
+.option-list {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid #eee;
+}
+
+.size-chip {
+    padding: 0.4rem 1rem;
+    border: 1px solid #eee;
+    font-size: 0.85rem;
+}
+
+/* --- Catalog Header Section --- */
+.catalog-header {
+    padding: 4rem 10%;
+    background: radial-gradient(circle at center, #ffffff 0%, #f5f5f5 50%, #e0e0e0 100%);
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.catalog-header h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.catalog-header p {
+    color: #666;
+    font-size: 1rem;
+}
+
+/* --- Catalog Filters --- */
+.catalog-filters {
+    padding: 2rem 10%;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.filter-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: nowrap;
+}
+
+.category-filters {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: nowrap;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid #eee;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background-color: #000;
+    color: #fff;
+    border-color: #000;
+}
+
+.search-container {
+    position: relative;
+    max-width: 300px;
+    width: 100%;
+}
+
+#product-search {
+    width: 100%;
+    padding: 0.6rem 1rem 0.6rem 2.5rem;
+    border: 1px solid #eee;
+    font-family: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#product-search:focus {
+    border-color: #000;
+}
+
+.search-icon {
+    position: absolute;
+    left: 0.8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: #888;
+}
+
 @media (max-width: 1024px) {
+    .catalog-filters {
+        padding: 2rem 5%;
+    }
+
+    .filter-container {
+        gap: 1rem;
+    }
+
+    .category-filters {
+        gap: 0.5rem;
+    }
+
     .section-title {
         font-size: 2rem;
         margin-bottom: 3rem;
     }
+
+    .filter-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .search-container {
+        max-width: 200px;
+    }
+
     .product-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
@@ -560,6 +831,30 @@ nav {
         font-size: 1.75rem;
         margin-bottom: 2.5rem;
         letter-spacing: 2px;
+    }
+
+    .catalog-header {
+        padding: 3rem 5%;
+    }
+
+    .catalog-filters {
+        padding: 2rem 5%;
+    }
+
+    .filter-container {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+
+    .category-filters {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .filter-btn {
+        padding: 0.4rem 0.6rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
     }
 
     .menu-toggle {
@@ -585,6 +880,15 @@ nav {
 
     nav.active {
         display: flex;
+    }
+
+    .nav-search-wrapper {
+        margin: 0 0 1.5rem 0;
+        width: 100%;
+    }
+
+    #nav-search-input {
+        width: 100%;
     }
 
     .nav-links {
@@ -629,6 +933,18 @@ nav {
     .contact-grid {
         grid-template-columns: repeat(2, 1fr) !important;
         gap: 1rem;
+    }
+
+    .product-details-section {
+        grid-template-columns: 1fr;
+        padding: 2rem 5%;
+        gap: 2rem;
+    }
+
+    .details-content .cta-button {
+        padding: 0.6rem 1.4rem;
+        font-size: 0.75rem;
+        align-self: flex-start;
     }
 
     .feature-item {
@@ -679,8 +995,8 @@ nav {
     }
 
     .contact-btn {
-        padding: 0.6rem 1.2rem;
-        font-size: 0.75rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.7rem;
         width: 100%;
         justify-content: center;
     }
@@ -702,5 +1018,13 @@ nav {
 
     .brand-info p {
         margin: 0 auto;
+    }
+
+    .brand-socials {
+        justify-content: center;
+    }
+
+    #shop, #featured, #contacts {
+        scroll-margin-top: 65px;
     }
 }
